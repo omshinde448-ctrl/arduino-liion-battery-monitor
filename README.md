@@ -1,33 +1,101 @@
-# Li-ion Battery Monitor (Arduino)
+Arduino Li-ion Battery Monitor
 
-I wanted to understand how a battery management system works, so I put together this single cell monitor design.
+An Arduino-based project designed to monitor a Lithium-ion battery using voltage, current and temperature sensors.
 
-It shows the battery % and time left to full on a small OLED. It also checks voltage, current and temperature, and switches off the charger or load if something goes wrong.
+The system collects battery-related information, processes the readings using Arduino UNO and displays the results on a 0.96-inch OLED display. It also uses relay modules to control the charging and load connections.
 
-## Parts needed
+About the Project
+
+The main purpose of this project is to make battery monitoring simple using easily available electronic components.
+
+By combining different sensors with Arduino UNO, the system can monitor important battery parameters and provide useful information about its condition.
+
+Components Used
+
 - Arduino UNO
-- 0.96" OLED (SSD1306)
-- ACS712 5A current sensor
-- LM35 temperature sensor
-- 2 channel relay
-- Li-ion cell with TP4056 protection module
-- Fuse
+- ACS712 Current Sensor
+- LM35 Temperature Sensor
+- 0.96-inch OLED Display (SSD1306)
+- 2-Channel Relay Module
+- Lithium-ion Battery (1S)
+- TP4056 Charging Module
+- Resistors and Connecting Wires
 
-## Wiring
-- Battery + (through 10k) -> A0
-- ACS712 out -> A1
-- LM35 out -> A2
-- OLED SDA -> A4, SCL -> A5
-- Charger relay -> D7
-- Load relay -> D8
+Working Principle
 
-## Libraries
-Adafruit SSD1306 and Adafruit GFX
+The system uses three main sensing methods:
 
-## Note
-I haven't tested this on real hardware yet. The % and time are only estimates.
+1. Battery Voltage Monitoring
 
-## To do
-- Run it in a simulator
-- Better % calculation
-- Try it with a real cell
+Battery voltage is measured through the voltage sensing circuit connected to Arduino analog pin A0.
+
+2. Current Monitoring
+
+The ACS712 current sensor measures the charging and discharging current. Its output is connected to A1.
+
+3. Temperature Monitoring
+
+The LM35 temperature sensor measures temperature and sends the analog output to A2.
+
+Arduino processes the collected information and displays the readings on the OLED screen.
+
+The relay modules are used for charger and load control.
+
+Pin Connections
+
+Component| Arduino Pin
+Battery Voltage| A0
+ACS712 Output| A1
+LM35 Output| A2
+OLED SDA| A4
+OLED SCL| A5
+Charger Relay| D7
+Load Relay| D8
+
+Software and Libraries
+
+- Arduino IDE
+- Adafruit GFX Library
+- Adafruit SSD1306 Library
+
+Project Structure
+
+arduino-liion-battery-monitor/
+│
+├── battery_monitor/
+│   └── Arduino code
+│
+├── circuit/
+│   └── circuit-diagram.png
+│
+└── README.md
+
+Key Features
+
+- Battery voltage monitoring
+- Charging and discharging current measurement
+- Temperature monitoring
+- OLED-based data display
+- Estimated battery percentage
+- Estimated charging time
+- Relay-based charger and load control
+
+Future Scope
+
+- Improved battery percentage calculation
+- More accurate sensor readings
+- Advanced battery protection
+- Better display interface
+- Additional battery monitoring features
+
+Author
+
+Om Shinde
+
+GitHub: "omshinde448-ctrl" (https://github.com/omshinde448-ctrl)
+
+Project Repository: "Arduino Li-ion Battery Monitor" (https://github.com/omshinde448-ctrl/arduino-liion-battery-monitor)
+
+---
+
+An electronics project exploring Arduino, sensor interfacing and Lithium-ion battery monitoring.
