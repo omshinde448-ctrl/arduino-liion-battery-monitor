@@ -10,6 +10,10 @@ The main purpose of this project is to make battery monitoring simple using easi
 
 By combining different sensors with Arduino UNO, the system can monitor important battery parameters and provide useful information about its condition.
 
+## Circuit Diagram
+
+![Arduino Li-ion Battery Monitor](battery_monitor_circuit.png)
+
 Components Used
 
 - Arduino UNO
